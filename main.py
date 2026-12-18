@@ -3652,8 +3652,8 @@ async def api_clan_reset_baseline(request):
 async def api_admin_login(request):
     try:
         body = await request.json()
-        if str(body.get("password", "")) != ADMIN_PASSWORD:
-            return aiohttp.web.json_response({"ok": False, "error": "Incorrect admin password"})
+        if str(body.get("username", "")).strip().lower() != ADMIN_USERNAME.lower() or str(body.get("password", "")) != ADMIN_PASSWORD:
+            return aiohttp.web.json_response({"ok": False, "error": "Incorrect admin username or password"})
         token = _make_session_token()
         _sessions[token] = {"username": "__admin__", "is_admin": True, "created": time.time()}
         resp = aiohttp.web.json_response({"ok": True})
