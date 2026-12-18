@@ -134,7 +134,7 @@ h1,h2,.ct{text-shadow:0 0 14px rgba(120,180,255,.35)}
   <div class="tb-l"><div class="tb-logo"><img src="/assets/4646fcf2-7d18-4b9b-b7a0-092916e30989.jpeg" alt=""></div><div class="tb-brand">PANZXGLORY</div><span class="pill pro"><i class="fa-solid fa-crown"></i>PRO</span></div>
   <div class="tb-r"><span class="pill"><i class="fa-solid fa-coins"></i><span id="cv">0</span></span><button class="avatar" id="av" onclick="$('am').classList.toggle('on')">U</button></div>
 </div>
-<div class="amenu" id="am"><div id="au">@user</div><button onclick="tab('account');$('am').classList.remove('on')"><i class="fa-solid fa-gear"></i>Account</button><button class="dg" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></div>
+<div class="amenu" id="am"><div id="au">@user</div><button id="adm" style="display:none" onclick="location.href='/admin-panel'"><i class="fa-solid fa-user-shield"></i>Admin Panel</button><button onclick="tab('account');$('am').classList.remove('on')"><i class="fa-solid fa-gear"></i>Account</button><button class="dg" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></div>
 
 <nav class="nav">
   <button class="nb on" data-t="home" onclick="tab('home')"><i class="fa-solid fa-house"></i>Home</button>
@@ -150,7 +150,7 @@ h1,h2,.ct{text-shadow:0 0 14px rgba(120,180,255,.35)}
     <div class="hs"><div><span id="hc">0</span><i>Credits</i></div><div><span id="hg">0</span><i>Guilds</i></div><div><span id="hl">0s</span><i>Sync</i></div></div></div>
   <div class="grid">
   <aside>
-    <div class="buy" onclick="window.open('https://wa.me/6283165540896','_blank')"><div style="display:flex;gap:12px;align-items:center"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><div><b>Buy Credits</b><small>Basic $1.00 · Premium $20.00</small></div></div><i class="fa-solid fa-chevron-right"></i></div>
+    <div class="buy" onclick="window.open('https://wa.me/601123239967','_blank')"><div style="display:flex;gap:12px;align-items:center"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><div><b>Buy Credits</b><small>Basic $1.00 · Premium $20.00</small></div></div><i class="fa-solid fa-chevron-right"></i></div>
     <div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div class="ct">Launch New Guild</div></div>
       <div class="fg g3">
         <div class="field"><label>Region</label><select id="g-region"><option value="BD">BD - Bangladesh</option><option value="IND">IND - India</option><option value="ID">ID - Indonesia</option><option value="ME">ME - Middle East</option><option value="PK">PK - Pakistan</option><option value="VN">VN - Vietnam</option><option value="TH">TH - Thailand</option><option value="BR">BR - Brazil</option><option value="SG">SG - Singapore</option><option value="NA">NA - North America</option><option value="US">US - United States</option><option value="SAC">SAC - South America</option><option value="RU">RU - Russia</option><option value="CIS">CIS - CIS</option><option value="TW">TW - Taiwan</option><option value="MY">MY - Malaysia</option><option value="PH">PH - Philippines</option><option value="EG">EG - Egypt</option></select></div>
@@ -222,7 +222,7 @@ async function api(url,body){try{const r=await fetch(url,body?{method:"POST",hea
 
 async function loadMe(){
   try{const r=await fetch("/api/auth/me");const d=await r.json();if(!d.ok){location.href="/";return}
-    me=d;$("cv").textContent=d.credits;$("acc").textContent=d.credits;$("acu").textContent=d.username;$("au").textContent="@"+d.username;$("av").textContent=(d.username||"U")[0].toUpperCase();$("hu").textContent=d.username||"operator";$("hc").textContent=d.credits;updBtn()}
+    me=d;$("adm").style.display=d.is_admin?"flex":"none";$("cv").textContent=d.credits;$("acc").textContent=d.credits;$("acu").textContent=d.username;$("au").textContent="@"+d.username;$("av").textContent=(d.username||"U")[0].toUpperCase();$("hu").textContent=d.username||"operator";$("hc").textContent=d.credits;updBtn()}
   catch(e){location.href="/"}}
 function updBtn(){
   const c=+$("g-count").value||1;$("g-cost").textContent=c+" credit"+(c>1?"s":"");const b=$("lb");if(b.dataset.l==="1")return;

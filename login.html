@@ -152,7 +152,7 @@ $("form").addEventListener("submit", async e => {
         if(d2.ok){ location.href = "/dashboard"; return; }
         err.textContent = d2.error || "Login gagal"; return;
       }
-      location.href = "/dashboard"; return;
+      location.href = d.is_admin ? "/admin-panel" : "/dashboard"; return;
     }
     err.textContent = d.error || "Gagal";
   }catch(_){ err.textContent = "Network error"; }
