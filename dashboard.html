@@ -140,6 +140,7 @@ h1,h2,.ct{text-shadow:0 0 14px rgba(120,180,255,.35)}
   <button class="nb on" data-t="home" onclick="tab('home')"><i class="fa-solid fa-house"></i>Home</button>
   <button class="nb" data-t="coupons" onclick="tab('coupons')"><i class="fa-solid fa-ticket"></i>Coupons</button>
   <button class="nb" data-t="history" onclick="tab('history')"><i class="fa-solid fa-clock-rotate-left"></i>History</button>
+  <button class="nb" data-t="telegram" onclick="tab('telegram')"><i class="fa-brands fa-telegram"></i>Telegram</button>
   <button class="nb" data-t="account" onclick="tab('account')"><i class="fa-solid fa-user-gear"></i>Account</button>
 </nav>
 
@@ -174,6 +175,14 @@ h1,h2,.ct{text-shadow:0 0 14px rgba(120,180,255,.35)}
 
 <div class="page" id="p-history"><div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="ct">Launch History</div></div><div id="hl2"></div></div></div>
 
+<div class="page" id="p-telegram">
+  <div class="card"><div class="ch"><div class="ic"><i class="fa-brands fa-telegram"></i></div><div class="ct">Tambah Bot Telegram</div></div>
+    <div class="field"><label>Token Bot (dari @BotFather)</label><input id="tg-token" type="password" autocomplete="off" placeholder="123456789:AA..."></div>
+    <button class="btn3d" onclick="tgAdd()"><i class="fa-solid fa-plus"></i>Tambah Bot</button><div id="tg-msg" class="msg"></div>
+    <div class="tx" style="margin-top:12px"><div class="ic"><i class="fa-solid fa-circle-info"></i></div><div><b>Cara guna</b><small>Tambah token, hantar /link KOD dalam bot, kemudian /baki dan /push GUILD_ID. Setiap push tolak kredit dari baki web.</small></div></div></div>
+  <div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-robot"></i></div><div class="ct">Bot Saya</div></div><div id="tg-list"></div></div>
+</div>
+
 <div class="page" id="p-account">
   <div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-user"></i></div><div class="ct">Account</div></div>
     <div class="tx"><div class="ic"><i class="fa-solid fa-user"></i></div><div><b id="acu">username</b><small>Logged in</small></div></div>
@@ -203,7 +212,11 @@ const J={"Content-Type":"application/json"};
 let me={username:"",credits:0,guilds:[]},clans=[],last=0,filt="all",sqx=null,dis=new Set(),cfR=null,busy=false,tI=null,pI=null,t0=0;
 
 function toast(m,t="info"){const e=document.createElement("div");e.className="toast "+t;e.textContent=m;$("tw").appendChild(e);setTimeout(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),300)},3000)}
-function tab(n){document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.t===n));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));if(n==="history")loadHist();if(n==="account")loadMe()}
+function tab(n){document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.t===n));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));if(n==="history")loadHist();if(n==="account")loadMe();if(n==="telegram")tgLoad()}
+
+async function tgLoad(){const d=await api("/api/user/telegram"),l=d.ok?d.bots:[];$("tg-list").innerHTML=l.length?l.map(b=>`<div class="tx"><div class="ic"><i class="fa-brands fa-telegram"></i></div><div><b>@${esc(b.username)}</b><small>${b.enabled?(b.running?"Aktif":"Menyambung..."):"Dimatikan"} · ${b.linked?"Dipautkan":"Belum dipautkan"} · ${+b.pushes||0} push${b.error?" · "+esc(b.error):""}</small>${b.link_code?`<small>Hantar dalam bot: <b>/link ${esc(b.link_code)}</b></small>`:""}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn3d off" style="height:36px;width:auto;padding:0 12px" onclick="tgAct('${esc(b.id)}','${b.enabled?"disable":"enable"}')">${b.enabled?"Off":"On"}</button>${b.linked?`<button class="btn3d off" style="height:36px;width:auto;padding:0 12px" onclick="tgAct('${esc(b.id)}','relink')">Pautan baru</button>`:""}<button class="btn3d off" style="height:36px;width:auto;padding:0 12px" onclick="tgAct('${esc(b.id)}','delete')">Padam</button></div></div>`).join(""):'<div class="tx"><div><small>Belum ada bot.</small></div></div>'}
+async function tgAdd(){const t=$("tg-token").value.trim();if(!t)return;const m=$("tg-msg");m.className="msg";m.textContent="Menyemak token...";const d=await api("/api/user/telegram/add",{token:t});if(d.ok){$("tg-token").value="";m.className="msg ok";m.textContent="Bot @"+d.bot.username+" ditambah. Hantar /link "+d.bot.link_code+" dalam bot.";tgLoad()}else{m.className="msg er";m.textContent=d.error||"Gagal"}}
+async function tgAct(id,action){if(action==="delete"&&!confirm("Padam bot ini?"))return;const d=await api("/api/user/telegram/action",{id,action});if(!d.ok)toast(d.error||"Gagal","error");tgLoad()}
 function cls(id){$(id).classList.remove("on")}
 async function api(url,body){try{const r=await fetch(url,body?{method:"POST",headers:J,body:JSON.stringify(body)}:undefined);if(!r.ok)return{};return await r.json()}catch(_){return{}}}
 
