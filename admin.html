@@ -174,6 +174,9 @@ textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholde
           <div class="info"><i class="fa-solid fa-bolt"></i><div>Ubah limit &amp; timeout tanpa restart server. <b>0</b> = parallel match tanpa batas.</div></div>
           <div class="eg"><div class="fl"><label>Max Parallel (0=∞)</label><input id="eng-conc" type="number" min="0" max="100" value="0"></div><div class="fl"><label>Idle Timeout (s)</label><input id="eng-idle" type="number" min="8" max="300" value="22"></div><div class="fl"><label>Search Timeout (s)</label><input id="eng-search" type="number" min="15" max="180" value="45"></div><div class="fl"><label>Token TTL (s)</label><input id="eng-ttl" type="number" min="300" max="43200" value="21600"></div></div>
           <button class="b3" data-a="engine"><i class="fa-solid fa-check"></i>Apply Live</button><div id="eng-msg" class="msg"></div></div></div>
+        <div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-file-arrow-down"></i></div><div class="ct">Generated Accounts</div></div><div class="cb">
+          <div class="info"><i class="fa-solid fa-database"></i><div>Semua akaun yang dijana disimpan dalam satu fail. Jumlah: <b id="ga-count">0</b></div></div>
+          <a class="b3" href="/api/admin/accounts/download" download style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><i class="fa-solid fa-download"></i>Download Semua (.txt)</a></div></div>
         <div class="card" style="grid-column:1/-1"><div class="ch"><div class="ic"><i class="fa-solid fa-list"></i></div><div class="ct">Active Notices</div></div><div class="scroll" id="notices" style="max-height:240px"><div class="empty"><i class="fa-solid fa-bullhorn"></i>No notices</div></div></div>
       </div></section>
 
@@ -230,10 +233,11 @@ $("lform").addEventListener("submit",async e=>{e.preventDefault();const b=$("lbt
 function showAdmin(){$("ls").style.display="none";$("ac").style.display="block";refreshAll();clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()>hold&&!$("pop").style.display.includes("flex"))refreshAll()},8000)}
 let hold=0;["touchmove","scroll"].forEach(ev=>addEventListener(ev,()=>{hold=Date.now()+900},{passive:true}));
 async function checkSession(){const d=await api("/api/auth/me");if(d.ok&&d.is_admin)showAdmin()}
-const refreshAll=()=>Promise.all([stats(),squads(),logs(),engineLoad(),coupons(),users(),notices(),hist()]);
+const refreshAll=()=>Promise.all([stats(),squads(),logs(),engineLoad(),coupons(),users(),notices(),hist(),gaCount()]);
 $("rf").addEventListener("click",async()=>{const b=$("rf");b.disabled=true;b.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i>Refreshing';try{await refreshAll()}finally{b.disabled=false;b.innerHTML='<i class="fa-solid fa-rotate"></i>Refresh'}});
 async function logout(){await fetch("/api/auth/logout",{method:"POST"});location.href="/admin-panel"}
 
+async function gaCount(){const d=await api("/api/admin/accounts");if(d.ok)$("ga-count").textContent=d.count}
 /* search */
 function applyQ(){const q=$("q").value.trim().toLowerCase();document.querySelectorAll("#notices .row,#coupons .row,#users .row,#history .row").forEach(r=>{r.hidden=q!==""&&!r.textContent.toLowerCase().includes(q)})}
 $("q").addEventListener("input",applyQ);
