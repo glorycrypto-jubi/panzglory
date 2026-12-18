@@ -86,7 +86,11 @@ COUPONS_FILE = os.path.join(CURRENT_DIR, "coupons.json")
 NOTICES_FILE = os.path.join(CURRENT_DIR, "notices.json")
 TEAMS_DIR = os.path.join(CURRENT_DIR, "teams")
 TEMPLATES_DIR = os.path.join(CURRENT_DIR, "templates")
+if not os.path.exists(os.path.join(TEMPLATES_DIR, "login.html")) and os.path.exists(os.path.join(CURRENT_DIR, "login.html")):
+    TEMPLATES_DIR = CURRENT_DIR
 ASSETS_DIR = os.path.join(CURRENT_DIR, "assets")
+if not os.path.isdir(ASSETS_DIR) and os.path.isdir(os.path.join(CURRENT_DIR, "asset")):
+    ASSETS_DIR = os.path.join(CURRENT_DIR, "asset")
 
 os.makedirs(TEAMS_DIR, exist_ok=True)
 os.makedirs(TEMPLATES_DIR, exist_ok=True)
