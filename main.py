@@ -2398,32 +2398,32 @@ async def serve_index(request):
     path = os.path.join(TEMPLATES_DIR, "index.html")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PANZXGLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+            return aiohttp.web.Response(text=f.read(), content_type="text/html", headers={"Cache-Control": "no-cache"})
+    return aiohttp.web.Response(text="<h1>PANZXGLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 async def serve_dashboard(request):
     path = os.path.join(TEMPLATES_DIR, "dashboard.html")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PANZXGLORY GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+            return aiohttp.web.Response(text=f.read(), content_type="text/html", headers={"Cache-Control": "no-cache"})
+    return aiohttp.web.Response(text="<h1>PANZXGLORY GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 async def serve_login(request):
     path = os.path.join(TEMPLATES_DIR, "login.html")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PANZXGLORY GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+            return aiohttp.web.Response(text=f.read(), content_type="text/html", headers={"Cache-Control": "no-cache"})
+    return aiohttp.web.Response(text="<h1>PANZXGLORY GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 async def serve_admin(request):
     path = os.path.join(TEMPLATES_DIR, "admin.html")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PANZXGLORY GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+            return aiohttp.web.Response(text=f.read(), content_type="text/html", headers={"Cache-Control": "no-cache"})
+    return aiohttp.web.Response(text="<h1>PANZXGLORY GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 async def api_ping(request):
