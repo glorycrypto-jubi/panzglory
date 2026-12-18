@@ -193,6 +193,7 @@ textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholde
         <div class="scroll" id="users" style="max-height:65svh"><div class="empty"><i class="fa-solid fa-users"></i>Loading…</div></div></div></section>
 
       <section class="pg" id="pg-history"><div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="ct">Launch History (all users)</div></div><div class="scroll" id="history" style="max-height:65svh"><div class="empty"><i class="fa-solid fa-clock-rotate-left"></i>Loading…</div></div></div></section>
+      <section class="pg" id="pg-telegram"><div class="card"><div class="ch"><div class="ic"><i class="fa-brands fa-telegram"></i></div><div class="ct">Telegram Bots (semua user)</div></div><div class="scroll" id="tgl" style="max-height:65svh"><div class="empty"><i class="fa-brands fa-telegram"></i>Loading…</div></div></div></section>
     </main>
   </div>
   <nav class="dock" id="dock" aria-label="Admin sections"></nav>
@@ -205,7 +206,7 @@ textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholde
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const J={"Content-Type":"application/json"};
-const PAGES={overview:["Overview","chart-pie"],tools:["Tools & Engine","wand-magic-sparkles"],coupons:["Coupons","ticket"],logs:["Live Logs","terminal"],users:["Users","users"],history:["Launch History","clock-rotate-left"]};
+const PAGES={overview:["Overview","chart-pie"],tools:["Tools & Engine","wand-magic-sparkles"],coupons:["Coupons","ticket"],logs:["Live Logs","terminal"],users:["Users","users"],history:["Launch History","clock-rotate-left"],telegram:["Telegram Bots","paper-plane"]};
 let cpf="all",lgf="all",timer=null;
 
 function toast(m,t="info"){const e=document.createElement("div");e.className="toast "+t;e.textContent=m;$("tw").appendChild(e);setTimeout(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),300)},3000)}
@@ -214,7 +215,7 @@ const note=(id,ok,t)=>{const m=$(id);m.className="msg "+(ok?"ok":"er");m.innerHT
 const empty=(i,t)=>`<div class="empty"><i class="fa-solid fa-${i}"></i>${t}</div>`;
 
 /* nav */
-const SHORT={overview:"Overview",tools:"Tools",coupons:"Coupons",logs:"Logs",users:"Users",history:"History"};
+const SHORT={overview:"Overview",tools:"Tools",coupons:"Coupons",logs:"Logs",users:"Users",history:"History",telegram:"Telegram"};
 const navH=Object.entries(PAGES).map(([k,[t,i]])=>[k,SHORT[k],i]);
 $("sn").innerHTML=navH.map(([k,t,i])=>`<button type="button" data-page="${k}"><i class="fa-solid fa-${i}"></i>${t}</button>`).join("");
 $("dock").innerHTML=navH.map(([k,t,i])=>`<button type="button" data-page="${k}"><i class="fa-solid fa-${i}"></i>${t}</button>`).join("");
@@ -233,10 +234,11 @@ $("lform").addEventListener("submit",async e=>{e.preventDefault();const b=$("lbt
 function showAdmin(){$("ls").style.display="none";$("ac").style.display="block";refreshAll();clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()>hold&&!$("pop").style.display.includes("flex"))refreshAll()},8000)}
 let hold=0;["touchmove","scroll"].forEach(ev=>addEventListener(ev,()=>{hold=Date.now()+900},{passive:true}));
 async function checkSession(){const d=await api("/api/auth/me");if(d.ok&&d.is_admin)showAdmin()}
-const refreshAll=()=>Promise.all([stats(),squads(),logs(),engineLoad(),coupons(),users(),notices(),hist(),gaCount()]);
+const refreshAll=()=>Promise.all([stats(),squads(),logs(),engineLoad(),coupons(),users(),notices(),hist(),tgl(),gaCount()]);
 $("rf").addEventListener("click",async()=>{const b=$("rf");b.disabled=true;b.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i>Refreshing';try{await refreshAll()}finally{b.disabled=false;b.innerHTML='<i class="fa-solid fa-rotate"></i>Refresh'}});
 async function logout(){await fetch("/api/auth/logout",{method:"POST"});location.href="/admin-panel"}
 
+async function tgl(){const d=await api("/api/admin/telegram"),l=d.ok?d.bots:[];$("tgl").innerHTML=l.length?l.map(b=>`<div class="row"><div><div class="un2">@${esc(b.username)} <span class="cf">${esc(b.owner)}</span></div><div class="rm"><span>${b.enabled?(b.running?"Aktif":"Berhenti"):"Dimatikan"}</span><span>${b.linked?"Dipautkan":"Belum dipautkan"}</span><span><b>${+b.pushes||0}</b> push</span><span>${esc(b.token)}</span>${b.error?`<span>${esc(b.error)}</span>`:""}</div></div><div class="acts"><button class="bt sm" data-a="tgact" data-v="${esc(b.id)}" data-n="${b.enabled?"disable":"enable"}">${b.enabled?"Matikan":"Hidupkan"}</button><button class="bt sm d" data-a="tgact" data-v="${esc(b.id)}" data-n="delete">Padam</button></div></div>`).join(""):empty("paper-plane","Belum ada bot Telegram")}
 async function gaCount(){const d=await api("/api/admin/accounts");if(d.ok)$("ga-count").textContent=d.count}
 /* search */
 function applyQ(){const q=$("q").value.trim().toLowerCase();document.querySelectorAll("#notices .row,#coupons .row,#users .row,#history .row").forEach(r=>{r.hidden=q!==""&&!r.textContent.toLowerCase().includes(q)})}
@@ -281,6 +283,7 @@ const A={
   cf(v,el){cpf=v;sw("cf",el);coupons()},lf(v,el){lgf=v;sw("lf",el);logs()},
   async cdel(c){if(!await ask("Delete Coupon","Hapus kupon "+c+"?"))return;await api("/api/admin/coupon/delete",{code:c});toast("Deleted "+c,"success");coupons();stats()},
   async clrused(){if(!await ask("Clear Used Coupons","Hapus semua kupon yang sudah dipakai?"))return;const d=await api("/api/admin/coupon/delete",{mode:"used"});toast("Cleared "+(d.removed||0)+" used coupons","success");coupons();stats()},
+  async tgact(id,el){const act=el.dataset.n;if(act==="delete"&&!await ask("Padam Bot","Padam bot Telegram ini?"))return;const d=await api("/api/user/telegram/action",{id,action:act,admin:true});toast(d.ok?"OK":(d.error||"Failed"),d.ok?"success":"error");tgl()},
   newuser(){const e=$("cu");e.style.display=e.style.display==="block"?"none":"block"},
   async mkuser(){const username=$("nu-name").value.trim().toLowerCase(),password=$("nu-pw").value.trim(),credits=parseInt($("nu-cr").value||"0",10);if(username.length<3)return toast("Username min 3","error");if(password.length<4)return toast("Password min 4","error");
     const d=await api("/api/admin/user/action",{username,action:"create_user",password,credits});if(d.ok){toast("Created @"+d.username,"success");$("nu-name").value=$("nu-pw").value="";A.newuser();users();stats()}else toast(d.error||"Failed","error")},
