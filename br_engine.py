@@ -220,7 +220,7 @@ def _gen_veraddr():
     Ver = d['latest_release_version']
     LoginBp = d['server_url'].replace('https://', '').replace('http://', '').rstrip('/')
     return (Ver, Ob, LoginBp)
-GEN_NAME_PREFIX = 'CGU_'
+GEN_NAME_PREFIX = 'PANZX_'
 
 def _gen_name():
     chars = string.ascii_lowercase + string.digits
@@ -549,7 +549,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState) or getattr(bot_state, '_is_shard_state', False):
             return
         t_str = datetime.now().strftime('%H:%M:%S')
-        print(f'{color}[{t_str}] [CGU{tag}] {t}{Colors.RESET}', flush=True)
+        print(f'{color}[{t_str}] [PANZXGLORY{tag}] {t}{Colors.RESET}', flush=True)
     except Exception:
         pass
 
@@ -872,7 +872,7 @@ def cache_get(uid):
                                 _acv = str(a.get('client_version') or '1.135.4')
                                 _acvc = str(a.get('client_version_code') or '2019121489')
                                 _arv = 'OB56'
-                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'CGU_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'PANZX_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                 cache[str(uid)] = e
                                 break
             except Exception:
@@ -893,7 +893,7 @@ def cache_get(uid):
                                             _acv = str(a.get('client_version') or '1.135.4')
                                             _acvc = str(a.get('client_version_code') or '2019121489')
                                             _arv = 'OB56'
-                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'CGU_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'PANZX_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                             cache[str(uid)] = e
                                             break
                                 if e:
@@ -1382,18 +1382,18 @@ _BRR_14_3 = '7e585b531407064e5c060f5c545605510454060e0f565a0855000f5700035a53050
 _BRR_14_7 = '1c07444b420505050507161c627f716373697b5f547150535453'
 _BRR_14_11 = 'bbSQ68RnTqvPAtV2KyoVlUpGpMXJXdsTiFVIfJ+7BSOgmZQUjUvIfl0abSNF8A1HaobXTtLCKIlke271rUesYIqWs6tBxcqptWSENyp+OpIiHEebgPPkp8mJfTKx7/xyTOd5+r5nUtDiWOsvk4x70kFRzYYsXslFyxgcs7i+Gd8pistEh4oIKBhK/pqObAPonP2MRfykXVlwr2aqYNWaiKvwg160yg5QMrxBhKPEktDUEREOLOOqTn7BgyPCchOSmO3O8665pTjHzZx4wKV+Hz7KcuPNqZMWBrsFwcw8/eACZfvSWDZKhXivvchspGQatFjdQV83z+czsP+ALOPx2Rvf1Yw1LAp5PgOw2clCOQ9hOxyyv8mq4RDK1cJDGOT/L8xrv08eZpExjA7g5P6uf0B8To3U8sKTKHevbdoRAC/lUfWL9PaS6jLp9cN9VLgpe1/xpLkc8dw9X4PpGswKOeeuR2Vm8oX15lhOWj3oLMfzgXssimHxrAQrRG/nHre5Nn4cXhnA/MAG3SrDErspw+lquHeq4ZGjUpxo+fjKk2SymcYgAO2RW0IsyV9b9vJ5j771OZd2PJs05ThGtVgFA/hWg/tAmYv5S0y4y52b1AOiaqtkmp6HNjguqYIaE90v5uOmlBOBeMwMD/Lb3mRs9vQRTZNxN3nsQ/2FZwMbt52n3pUNmSvfLyacmJ1nZy2LDTIXAbRXgk561x4='
 
-def CGU_br_create_team(key, iv, game_version='1.135.3', region='BD'):
+def PANZXGLORY_br_create_team(key, iv, game_version='1.135.3', region='BD'):
     reg = str(region or 'BD').upper()
     fields = {1: 1, 2: {2: bytes.fromhex('01'), 3: 1, 4: 3, 5: 'en', 8: [{1: 'IDC2', 3: reg}, {1: 'IDC3', 3: reg}, {1: 'IDC1', 3: reg}], 9: 2, 10: bytes.fromhex('01090a0b1219202729'), 11: 1, 13: 1, 14: {1: _BRR_14_1, 2: 181, 3: bytes.fromhex(_BRR_14_3), 4: 'vYY]', 6: 12, 7: bytes.fromhex(_BRR_14_7), 8: str(game_version or '1.135.2'), 9: 6, 10: 1, 11: b'\x03' + _BRR_14_11.encode()}, 19: 329, 21: bytes.fromhex('374f521955'), 24: OB56_MAP_RESOURCES}}
-    return CGU_br_create_packet(CGU_br_create_proto(fields).hex(), _CGU_br_prefix(reg), key, iv)
+    return PANZXGLORY_br_create_packet(PANZXGLORY_br_create_proto(fields).hex(), _PANZXGLORY_br_prefix(reg), key, iv)
 
-def CGU_br_create_proto(fields):
+def PANZXGLORY_br_create_proto(fields):
     return create_proto(fields)
 
-def CGU_br_create_packet(hex_data, prefix, key, iv):
+def PANZXGLORY_br_create_packet(hex_data, prefix, key, iv):
     return create_packet(hex_data, prefix, key, iv)
 
-def _CGU_br_prefix(region='BD'):
+def _PANZXGLORY_br_prefix(region='BD'):
     reg = str(region).upper() if region else 'BD'
     if reg == 'IND':
         return '0514'
@@ -1401,25 +1401,25 @@ def _CGU_br_prefix(region='BD'):
         return '0519'
     return '0515'
 
-def CGU_br_join_match(account_id, group_id, key, iv, region='BD', game_version='1.135.3'):
+def PANZXGLORY_br_join_match(account_id, group_id, key, iv, region='BD', game_version='1.135.3'):
     reg = str(region or 'BD').upper()
     fields = {1: 4, 2: {1: int(account_id), 3: int(account_id), 4: bytes.fromhex('0107090a0b120f19202729'), 8: 1, 9: {1: '08FBA33B0522052002041B0222220007000C00010004000547E265AE1080779546762514110104076fa2e8770e748c3f6a68ed75000000ff08080500cacfa16d', 2: 235, 3: {14: 80, 11: 86}, 4: '{Y\\R', 6: 13, 7: {2: 4}, 8: str(game_version), 9: 2, 10: 1, 11: '0362625351'}, 10: str(group_id), 11: {1: 'IDC1', 2: 107, 3: reg}, 13: 'en', 16: '374f5219', 20: {1: 21}, 23: 'a_6534489873065906362', 24: 'https://dl-sg-production.freefiremobile.com/', 27: {1: 2, 2: 4}}}
-    return CGU_br_create_packet(CGU_br_create_proto(fields).hex(), _CGU_br_prefix(reg), key, iv)
+    return PANZXGLORY_br_create_packet(PANZXGLORY_br_create_proto(fields).hex(), _PANZXGLORY_br_prefix(reg), key, iv)
 
-def CGU_br_start_match(account_id, key, iv, region='BD'):
+def PANZXGLORY_br_start_match(account_id, key, iv, region='BD'):
     reg = str(region or 'BD').upper()
     fields = {1: 9, 2: {1: int(account_id), 7: {1: 'IDC1', 2: 410, 3: reg}}}
-    return CGU_br_create_packet(CGU_br_create_proto(fields).hex(), _CGU_br_prefix(reg), key, iv)
+    return PANZXGLORY_br_create_packet(PANZXGLORY_br_create_proto(fields).hex(), _PANZXGLORY_br_prefix(reg), key, iv)
 
-def CGU_br_get_team(account_id, key, iv):
-    return CGU_br_create_packet(CGU_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), '0515', key, iv)
-KaWsAr_create_team = CGU_br_create_team
-KaWsAr_create_proto = CGU_br_create_proto
-KaWsAr_create_packet = CGU_br_create_packet
-_KaWsAr_br_prefix = _CGU_br_prefix
-KaWsAr_join_match = CGU_br_join_match
-KaWsAr_start_match = CGU_br_start_match
-KaWsAr_get_team = CGU_br_get_team
+def PANZXGLORY_br_get_team(account_id, key, iv):
+    return PANZXGLORY_br_create_packet(PANZXGLORY_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), '0515', key, iv)
+KaWsAr_create_team = PANZXGLORY_br_create_team
+KaWsAr_create_proto = PANZXGLORY_br_create_proto
+KaWsAr_create_packet = PANZXGLORY_br_create_packet
+_KaWsAr_br_prefix = _PANZXGLORY_br_prefix
+KaWsAr_join_match = PANZXGLORY_br_join_match
+KaWsAr_start_match = PANZXGLORY_br_start_match
+KaWsAr_get_team = PANZXGLORY_br_get_team
 _REAL_CLIENT_PROFILE = {8: 'Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)', 9: 'Handheld', 12: 1672, 13: 750, 14: '338', 15: 'ARMv7 VFPv3 NEON | 2002 | 8', 16: 3702, 17: 'Mali-G52', 18: 'OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8', 24: 'Handheld', 25: 'samsung SM-E135F', 57: '7428b253defc164018c604a1ebbfebdf', 60: 52037, 61: 5355, 62: 3723, 63: 3, 64: 5483, 65: 52037, 66: 5483, 67: 52037, 74: '/data/app/~~yACsV8QOk9OexgajWQP30A==/com.dts.freefireth-Bi_wPVrrhYM2nYncc29q7Q==/lib/arm', 77: '7428b253defc164018c604a1ebbfebdf|/data/app/~~yACsV8QOk9OexgajWQP30A==/com.dts.freefireth-Bi_wPVrrhYM2nYncc29q7Q==/base.apk', 90: 'Khulna', 91: 'D', 94: 'KqsHT3Yeqo3RLRl8efNiL3aL/1SHwlSrtK0DwNAqdkNBQz70TeVy+icaIwuR3UK4b65Uf3IG5xBFEv0uu+jQZI+rOYCmNCsXjJT4QcZaYgoaaUGG', 96: '{"cur_rate":null,"support_etc2":false}', 104: 53792, 105: 1, 106: 'https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|6b2078db9d22dd98f8e9386a39af8462', 107: DEFAULT_VERCFG_SIGN}
 
 def _pb_encode_ordered(fields: Dict[int, Any]) -> bytes:
@@ -3385,7 +3385,7 @@ class _UDPShardCoordinator:
                     p = self._ctx.Process(
                         target=_udp_shard_process_main,
                         args=(sid, cq, self._evt_q),
-                        name=f'CGU-UDP-Shard-{sid}',
+                        name=f'PANZXGLORY-UDP-Shard-{sid}',
                         daemon=True,
                     )
                     p.start()
@@ -3404,7 +3404,7 @@ class _UDPShardCoordinator:
                         p = self._ctx.Process(
                             target=_udp_shard_process_main,
                             args=(idx, cq, self._evt_q),
-                            name=f'CGU-UDP-Shard-{idx}',
+                            name=f'PANZXGLORY-UDP-Shard-{idx}',
                             daemon=True,
                         )
                         p.start()
@@ -5795,7 +5795,7 @@ def load_accounts():
 
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored('CGU BR RANK GLORY BOT')
+    print_colored('PANZXGLORY BR RANK GLORY BOT')
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
@@ -5825,7 +5825,7 @@ async def main():
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask('Bot naam prefix (CONTOH = CGU_): ')
+        _pfx = await _ask('Bot naam prefix (CONTOH = PANZX_): ')
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith('_') else _pfx + '_'
         print_info(f'[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...')
