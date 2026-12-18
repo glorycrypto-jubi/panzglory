@@ -99,7 +99,7 @@ class Config:
     AES_KEY = bytes([89, 103, 38, 116, 99, 37, 68, 69, 117, 104, 54, 37, 90, 99, 94, 56])
     AES_IV  = bytes([54, 111, 121, 90, 68, 114, 50, 50, 69, 51, 121, 99, 104, 106, 77, 37])
     
-    NAME_PREFIX = "PANZXGLORY_"
+    NAME_PREFIX = "PANZX_"
     GEN_COUNT = 4
     DEFAULT_REGION = "BD"
     REGION_LANG = {
@@ -252,10 +252,10 @@ def xor_open_id(open_id: str) -> bytes:
 def _ags_generate_password() -> str:
     suffix_chars = string.ascii_uppercase + string.digits
     suffix = "".join(secrets.choice(suffix_chars) for _ in range(5))
-    return f"PANZXGLORY{suffix}"
+    return f"PANZX{suffix}"
 
 def build_custom_name(prefix: str) -> str:
-    base = prefix.upper() if prefix else "PANZXGLORY_"
+    base = prefix.upper() if prefix else "PANZX_"
     random_chars = ''.join(random.choices(string.ascii_lowercase, k=4))
     return f"{base}{random_chars}"
 
