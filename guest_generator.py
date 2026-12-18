@@ -98,7 +98,7 @@ _MINI_CHOOSE_PIC: bytes = bytes.fromhex(
 )
 
 # Teks bio (BBCode warna). Di-encrypt ulang di _mini_auto_bio.
-_MINI_AUTO_BIO: str = "[b][c][ff00ae] @PANZX_TEAM"
+_MINI_AUTO_BIO: str = "[b][c][ff00ae] NAK SEWA BOT CONTACT 01123239967"
 
 # Header standar Unity client (dipakai MajorRegister/Newbie/ChooseRegion).
 _UNITY_UA = "UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)"
