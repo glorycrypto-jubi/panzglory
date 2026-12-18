@@ -63,6 +63,7 @@ import httpx
 from protobuf_decoder.protobuf_decoder import Parser
 
 import CGUFF_pb2
+import tgbot
 import CGUTeam_pb2
 import thunderFF_pb2
 import StartMatch_pb2
@@ -2761,22 +2762,21 @@ async def api_redeem(request):
     return aiohttp.web.json_response({"ok": True, "credits_added": credits, "new_balance": users[s["username"]]["credits"]})
 
 
-async def api_start_guild(request):
-    s = _current_user(request)
-    if not s:
-        return aiohttp.web.json_response({"ok": False, "error": "Not logged in"})
-    body = await request.json()
-    guild_id = str(body.get("clan_id") or body.get("guild_id", "")).strip()
-    count = max(1, min(4, int(body.get("count", 4))))
-    region = str(body.get("region", "BD")).upper()
+async def start_guild_for_user(username: str, guild_id: str, count: int, region: str) -> dict:
+    """Spend the user's credits and launch the squad. Shared by the web API and the Telegram bot."""
+    guild_id = str(guild_id).strip()
+    count = max(1, min(4, int(count)))
+    region = str(region or "BD").upper()
     if not guild_id:
-        return aiohttp.web.json_response({"ok": False, "error": "Guild / Clan ID is required"})
+        return {"ok": False, "error": "Guild / Clan ID is required"}
     if bot_state.creating:
-        return aiohttp.web.json_response({"ok": False, "error": "Another squad launch is already in progress. Wait a moment and retry."})
+        return {"ok": False, "error": "Another squad launch is already in progress. Wait a moment and retry."}
     users = load_users()
-    u = users.get(s["username"])
-    if not u or u.get("credits", 0) < count:
-        return aiohttp.web.json_response({"ok": False, "error": f"Insufficient credits (Need {count}, Have {u.get('credits', 0)})"})
+    u = users.get(username)
+    if not u:
+        return {"ok": False, "error": "User not found"}
+    if u.get("credits", 0) < count:
+        return {"ok": False, "error": f"Insufficient credits (Need {count}, Have {u.get('credits', 0)})"}
     u["credits"] -= count
     u.setdefault("guilds", []).append({
         "guild_id": guild_id,
@@ -2786,8 +2786,70 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "PANZX", owner_username=s["username"]))
-    return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "PANZX", owner_username=username))
+    return {"ok": True, "credits_left": u["credits"]}
+
+
+async def api_start_guild(request):
+    s = _current_user(request)
+    if not s:
+        return aiohttp.web.json_response({"ok": False, "error": "Not logged in"})
+    body = await request.json()
+    guild_id = str(body.get("clan_id") or body.get("guild_id", "")).strip()
+    count = int(body.get("count", 4))
+    region = str(body.get("region", "BD")).upper()
+    return aiohttp.web.json_response(await start_guild_for_user(s["username"], guild_id, count, region))
+
+
+# ==================== TELEGRAM BOTS ====================
+TG_FILE = os.path.join(CURRENT_DIR, "tg_bots.json")
+tg_hub = tgbot.TelegramHub(
+    TG_FILE,
+    push_cb=start_guild_for_user,
+    credits_cb=lambda u: int(load_users().get(u, {}).get("credits", 0)),
+    log_cb=lambda m: bot_state.log(m, "info"),
+)
+
+
+async def api_tg_list(request):
+    s = _current_user(request)
+    if not s:
+        return aiohttp.web.json_response({"ok": False, "error": "Not logged in"})
+    return aiohttp.web.json_response({"ok": True, "bots": tg_hub.list(s["username"])})
+
+
+async def api_tg_add(request):
+    s = _current_user(request)
+    if not s:
+        return aiohttp.web.json_response({"ok": False, "error": "Not logged in"})
+    body = await request.json()
+    return aiohttp.web.json_response(await tg_hub.add_bot(s["username"], str(body.get("token", ""))))
+
+
+async def api_tg_action(request):
+    s = _current_user(request)
+    if not s:
+        return aiohttp.web.json_response({"ok": False, "error": "Not logged in"})
+    body = await request.json()
+    bid = str(body.get("id", ""))
+    action = str(body.get("action", ""))
+    owner = None if (s.get("is_admin") and body.get("admin")) else s["username"]
+    if action == "delete":
+        ok = tg_hub.remove_bot(bid, owner)
+    elif action in ("enable", "disable"):
+        ok = tg_hub.set_enabled(bid, action == "enable", owner)
+    elif action == "relink":
+        ok = tg_hub.reset_link(bid, owner) is not None
+    else:
+        return aiohttp.web.json_response({"ok": False, "error": "Unknown action"})
+    return aiohttp.web.json_response({"ok": ok, "error": None if ok else "Bot not found"})
+
+
+async def api_admin_tg_list(request):
+    s = _current_user(request)
+    if not s or not s.get("is_admin"):
+        return aiohttp.web.json_response({"ok": False, "error": "Unauthorized"})
+    return aiohttp.web.json_response({"ok": True, "bots": tg_hub.list()})
 
 
 async def api_teams(request):
@@ -3882,6 +3944,10 @@ def create_web_app() -> aiohttp.web.Application:
     app.router.add_get("/api/auth/me", api_me)
     app.router.add_post("/api/user/redeem", api_redeem)
     app.router.add_post("/api/user/start_guild", api_start_guild)
+    app.router.add_get("/api/user/telegram", api_tg_list)
+    app.router.add_post("/api/user/telegram/add", api_tg_add)
+    app.router.add_post("/api/user/telegram/action", api_tg_action)
+    app.router.add_get("/api/admin/telegram", api_admin_tg_list)
     app.router.add_post("/api/user/change_password", api_change_password)
     app.router.add_get("/api/user/squad_info", api_squad_info)
     app.router.add_get("/api/user/history", api_history)
@@ -3926,6 +3992,8 @@ async def main():
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
     print_info(f"Admin Panel      : http://localhost:{WEB_PORT}/admin-panel")
+
+    tg_hub.start_all()
 
     # Autoload active squad files
     existing_teams = load_all_team_files()
