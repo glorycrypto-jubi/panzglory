@@ -2185,6 +2185,46 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
+GENERATED_FILE = os.path.join(CURRENT_DIR, "generated_accounts.jsonl")
+
+
+def record_generated_accounts(accounts, region, clan_id, owner):
+    """Append every generated account to one file so the admin can download them all."""
+    try:
+        now = time.time()
+        with open(GENERATED_FILE, "a", encoding="utf-8") as f:
+            for a in accounts:
+                uid = str(a.get("uid", ""))
+                f.write(json.dumps({
+                    "at": now,
+                    "uid": uid,
+                    "password": str(a.get("password", "")),
+                    "account_id": str(a.get("account_id") or uid),
+                    "nickname": str(a.get("name") or a.get("nickname") or ""),
+                    "region": region,
+                    "guild_id": str(clan_id),
+                    "owner": owner or "",
+                }, ensure_ascii=False) + "\n")
+    except Exception as e:
+        bot_state.log(f"[ACCOUNTS] Could not save generated accounts: {e}", "info")
+
+
+def load_generated_accounts() -> list:
+    rows = []
+    try:
+        with open(GENERATED_FILE, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    try:
+                        rows.append(json.loads(line))
+                    except Exception:
+                        pass
+    except FileNotFoundError:
+        pass
+    return rows
+
+
 async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "PANZX", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
@@ -2261,6 +2301,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             for a in accounts
         ]
         gid = save_team_file(clan_id, region, team_accounts)
+        record_generated_accounts(accounts, region, clan_id, owner_username)
         _prog(f"[TEAM SAVED] Created Group {gid} ({len(accounts)} bots)")
 
         for a in accounts:
@@ -3881,6 +3922,32 @@ async def api_admin_logs(request):
     return aiohttp.web.json_response({"ok": True, "logs": logs})
 
 
+async def api_admin_accounts(request):
+    s = _current_user(request)
+    if not s or not s.get("is_admin"):
+        return aiohttp.web.json_response({"ok": False, "error": "Unauthorized"})
+    rows = load_generated_accounts()
+    return aiohttp.web.json_response({"ok": True, "count": len(rows), "last": rows[-1]["at"] if rows else 0})
+
+
+async def api_admin_accounts_download(request):
+    s = _current_user(request)
+    if not s or not s.get("is_admin"):
+        return aiohttp.web.Response(status=401, text="Unauthorized")
+    rows = load_generated_accounts()
+    lines = ["# PANZXGLORY generated accounts", "# uid:password | account_id | nickname | region | guild | user | masa", ""]
+    for r in rows:
+        when = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(r.get("at", 0)))
+        lines.append(f"{r.get('uid','')}:{r.get('password','')} | {r.get('account_id','')} | {r.get('nickname','')} | {r.get('region','')} | {r.get('guild_id','')} | {r.get('owner','')} | {when}")
+    name = "panzxglory-accounts-" + time.strftime("%Y%m%d-%H%M%S") + ".txt"
+    return aiohttp.web.Response(
+        text="\n".join(lines) + "\n",
+        content_type="text/plain",
+        charset="utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"},
+    )
+
+
 async def api_admin_history(request):
     s = _current_user(request)
     if not s or not s.get("is_admin"):
@@ -3966,6 +4033,8 @@ def create_web_app() -> aiohttp.web.Application:
     app.router.add_post("/api/admin/notice/dismiss", api_admin_notice_dismiss)
     app.router.add_get("/api/admin/stats", api_admin_stats)
     app.router.add_get("/api/admin/history", api_admin_history)
+    app.router.add_get("/api/admin/accounts", api_admin_accounts)
+    app.router.add_get("/api/admin/accounts/download", api_admin_accounts_download)
     app.router.add_get("/api/admin/squads", api_admin_squads)
     app.router.add_get("/api/admin/settings", api_admin_settings)
     app.router.add_post("/api/admin/settings", api_admin_settings)

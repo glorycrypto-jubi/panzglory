@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07080c">
-<title>PANZXGLORY GLORY — Admin Panel</title>
+<title>PANZXGLORY — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -28,7 +28,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .lh{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:22px}
 .lg{width:68px;height:68px;border-radius:19px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,var(--fire),#8c1424);font-size:26px;box-shadow:0 8px 0 #5b0c18,0 18px 30px rgba(255,61,84,.3);transform:translateY(-4px)}
 .lg img{width:100%;height:100%;object-fit:cover}
-.lt{font:700 24px var(--head);font-style:italic;text-transform:uppercase;letter-spacing:.1em}.lt span{color:var(--fire)}.ls{margin-top:6px;font-size:13px;color:var(--dim)}
+.lt{color:var(--fire);font:700 24px var(--head);font-style:italic;text-transform:uppercase;letter-spacing:.1em}.lt span{color:var(--tx)}.ls{margin-top:6px;font-size:13px;color:var(--dim)}
 .lf{position:relative;margin-bottom:12px}.lf>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}.lf:focus-within>i{color:var(--fire)}
 .lf input{width:100%;height:54px;padding:0 52px 0 46px;border-radius:14px;background:#05060a;border:1px solid var(--ln2);color:var(--tx);font:16px var(--mono);letter-spacing:.05em;box-shadow:0 3px 8px rgba(0,0,0,.6) inset}
 .lf input:focus{outline:0;border-color:var(--fire);box-shadow:0 3px 8px rgba(0,0,0,.6) inset,0 0 0 3px rgba(255,61,84,.2)}
@@ -51,7 +51,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .top{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:rgba(7,8,12,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln2)}
 .br{display:flex;align-items:center;gap:11px;min-width:0}
 .bl{width:40px;height:40px;border-radius:12px;overflow:hidden;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--fire),#8c1424);box-shadow:0 5px 0 #5b0c18;transform:translateY(-2px)}.bl img{width:100%;height:100%;object-fit:cover}
-.bn{font:700 16px var(--head);font-style:italic;text-transform:uppercase;letter-spacing:.1em}.bn span{color:var(--fire)}.bs{font-size:11.5px;color:var(--mut)}
+.bn{color:var(--fire);font:700 16px var(--head);font-style:italic;text-transform:uppercase;letter-spacing:.1em}.bn span{color:var(--tx)}.bs{font-size:11.5px;color:var(--mut)}
 .main{position:relative;z-index:1;width:min(100%,1180px);margin:0 auto;padding:16px 14px calc(100px + env(safe-area-inset-bottom))}
 .dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:300;display:flex;padding:6px;gap:3px;border-radius:20px;background:rgba(15,18,26,.94);backdrop-filter:blur(14px);border:1px solid var(--ln2);box-shadow:0 20px 40px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08) inset}
 .dock button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:14px;color:var(--mut);font:700 9px var(--head);text-transform:uppercase;letter-spacing:.05em;transition:.2s}
@@ -120,7 +120,7 @@ textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholde
 </head>
 <body>
 <div id="ls"><div class="lc">
-  <div class="lh"><div class="lg"><img src="../assets/guild-emblem.png?v=3" alt=""></div><div><div class="lt">PANZXGLORY<span> ADMIN</span></div><div class="ls">Master Access</div></div></div>
+  <div class="lh"><div class="lg"><img src="/assets/4646fcf2-7d18-4b9b-b7a0-092916e30989.jpeg" alt=""></div><div><div class="lt">PANZXGLORY<span> ADMIN</span></div><div class="ls">Master Access</div></div></div>
   <form id="lform">
     <div class="lf"><i class="fa-solid fa-lock"></i><input id="pw" type="password" placeholder="ADMIN PASSWORD" autocomplete="current-password" required aria-label="Admin password"><button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye"></i></button></div>
     <div id="lerr" class="lerr" role="alert"></div>
@@ -131,14 +131,14 @@ textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholde
 
 <div id="ac"><div class="app">
   <aside class="side">
-    <div class="br"><div class="bl"><img src="../assets/guild-emblem.png?v=3" alt=""></div><div><div class="bn">PANZXGLORY<span> ADMIN</span></div><div class="bs">Master Control</div></div></div>
+    <div class="br"><div class="bl"><img src="/assets/4646fcf2-7d18-4b9b-b7a0-092916e30989.jpeg" alt=""></div><div><div class="bn">PANZXGLORY<span> ADMIN</span></div><div class="bs">Master Control</div></div></div>
     <nav class="sn" id="sn"></nav>
     <div class="sf"><button class="b3 g" type="button" data-a="logout"><i class="fa-solid fa-right-from-bracket"></i>Exit</button></div>
   </aside>
   <div>
-    <div class="top"><div class="br"><div class="bl"><img src="../assets/guild-emblem.png?v=3" alt=""></div><div><div class="bn">PANZXGLORY<span> ADMIN</span></div><div class="bs">Master Control</div></div></div><button class="bt d" type="button" data-a="logout"><i class="fa-solid fa-right-from-bracket"></i>Exit</button></div>
+    <div class="top"><div class="br"><div class="bl"><img src="/assets/4646fcf2-7d18-4b9b-b7a0-092916e30989.jpeg" alt=""></div><div><div class="bn">PANZXGLORY<span> ADMIN</span></div><div class="bs">Master Control</div></div></div><button class="bt d" type="button" data-a="logout"><i class="fa-solid fa-right-from-bracket"></i>Exit</button></div>
     <main class="main">
-      <div class="pb"><div><div class="pk">PANZXGLORY Glory · Administrasi</div><h1 id="ptitle">Overview</h1></div>
+      <div class="pb"><div><div class="pk">PANZXGLORY · Administrasi</div><h1 id="ptitle">Overview</h1></div>
         <div class="pt"><input id="q" class="sr" type="search" placeholder="Cari user, kupon, history…" aria-label="Search"><button class="bt f" id="rf" type="button"><i class="fa-solid fa-rotate"></i>Refresh</button></div></div>
 
       <section class="pg on" id="pg-overview">
@@ -174,6 +174,9 @@ textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholde
           <div class="info"><i class="fa-solid fa-bolt"></i><div>Ubah limit &amp; timeout tanpa restart server. <b>0</b> = parallel match tanpa batas.</div></div>
           <div class="eg"><div class="fl"><label>Max Parallel (0=∞)</label><input id="eng-conc" type="number" min="0" max="100" value="0"></div><div class="fl"><label>Idle Timeout (s)</label><input id="eng-idle" type="number" min="8" max="300" value="22"></div><div class="fl"><label>Search Timeout (s)</label><input id="eng-search" type="number" min="15" max="180" value="45"></div><div class="fl"><label>Token TTL (s)</label><input id="eng-ttl" type="number" min="300" max="43200" value="21600"></div></div>
           <button class="b3" data-a="engine"><i class="fa-solid fa-check"></i>Apply Live</button><div id="eng-msg" class="msg"></div></div></div>
+        <div class="card"><div class="ch"><div class="ic"><i class="fa-solid fa-file-arrow-down"></i></div><div class="ct">Generated Accounts</div></div><div class="cb">
+          <div class="info"><i class="fa-solid fa-database"></i><div>Semua akaun yang dijana disimpan dalam satu fail. Jumlah: <b id="ga-count">0</b></div></div>
+          <a class="b3" href="/api/admin/accounts/download" download style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><i class="fa-solid fa-download"></i>Download Semua (.txt)</a></div></div>
         <div class="card" style="grid-column:1/-1"><div class="ch"><div class="ic"><i class="fa-solid fa-list"></i></div><div class="ct">Active Notices</div></div><div class="scroll" id="notices" style="max-height:240px"><div class="empty"><i class="fa-solid fa-bullhorn"></i>No notices</div></div></div>
       </div></section>
 
@@ -231,11 +234,12 @@ $("lform").addEventListener("submit",async e=>{e.preventDefault();const b=$("lbt
 function showAdmin(){$("ls").style.display="none";$("ac").style.display="block";refreshAll();clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()>hold&&!$("pop").style.display.includes("flex"))refreshAll()},8000)}
 let hold=0;["touchmove","scroll"].forEach(ev=>addEventListener(ev,()=>{hold=Date.now()+900},{passive:true}));
 async function checkSession(){const d=await api("/api/auth/me");if(d.ok&&d.is_admin)showAdmin()}
-const refreshAll=()=>Promise.all([stats(),squads(),logs(),engineLoad(),coupons(),users(),notices(),hist(),tgl()]);
+const refreshAll=()=>Promise.all([stats(),squads(),logs(),engineLoad(),coupons(),users(),notices(),hist(),tgl(),gaCount()]);
 $("rf").addEventListener("click",async()=>{const b=$("rf");b.disabled=true;b.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i>Refreshing';try{await refreshAll()}finally{b.disabled=false;b.innerHTML='<i class="fa-solid fa-rotate"></i>Refresh'}});
 async function logout(){await fetch("/api/auth/logout",{method:"POST"});location.href="/admin-panel"}
 
 async function tgl(){const d=await api("/api/admin/telegram"),l=d.ok?d.bots:[];$("tgl").innerHTML=l.length?l.map(b=>`<div class="row"><div><div class="un2">@${esc(b.username)} <span class="cf">${esc(b.owner)}</span></div><div class="rm"><span>${b.enabled?(b.running?"Aktif":"Berhenti"):"Dimatikan"}</span><span>${b.linked?"Dipautkan":"Belum dipautkan"}</span><span><b>${+b.pushes||0}</b> push</span><span>${esc(b.token)}</span>${b.error?`<span>${esc(b.error)}</span>`:""}</div></div><div class="acts"><button class="bt sm" data-a="tgact" data-v="${esc(b.id)}" data-n="${b.enabled?"disable":"enable"}">${b.enabled?"Matikan":"Hidupkan"}</button><button class="bt sm d" data-a="tgact" data-v="${esc(b.id)}" data-n="delete">Padam</button></div></div>`).join(""):empty("paper-plane","Belum ada bot Telegram")}
+async function gaCount(){const d=await api("/api/admin/accounts");if(d.ok)$("ga-count").textContent=d.count}
 /* search */
 function applyQ(){const q=$("q").value.trim().toLowerCase();document.querySelectorAll("#notices .row,#coupons .row,#users .row,#history .row").forEach(r=>{r.hidden=q!==""&&!r.textContent.toLowerCase().includes(q)})}
 $("q").addEventListener("input",applyQ);
